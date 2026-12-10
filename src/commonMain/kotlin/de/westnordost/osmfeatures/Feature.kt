@@ -8,6 +8,8 @@ interface Feature {
     val id: String
     /** tags an element must have to match this feature */
     val tags: Map<String, String>
+    /** Alternative sets of tags that also match this feature, but are less desired than [tags]. */
+    val alternateTags: List<Map<String, String>> get() = emptyList()
     /** a list of possible geometry types for this feature */
     val geometry: List<GeometryType>
     /** primary name */

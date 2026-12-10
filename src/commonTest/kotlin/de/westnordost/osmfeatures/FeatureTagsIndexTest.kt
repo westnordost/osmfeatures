@@ -54,16 +54,35 @@ class FeatureTagsIndexTest {
             index.getAll(mapOf("a" to "b", "c" to "anything", "d" to "x"))
         )
     }
+
+    @Test
+    fun get_feature_via_alternate_tags() {
+        val f = feature(mapOf("a" to "b"), alternateTags = listOf(mapOf("x" to "y")))
+        val index = index(f)
+        assertEquals(listOf(f), index.getAll(mapOf("x" to "y")))
+        // canonical matching still works
+        assertEquals(listOf(f), index.getAll(mapOf("a" to "b")))
+    }
+
+    @Test
+    fun get_feature_only_once_when_canonical_and_alternate_tags_both_match() {
+        val f = feature(mapOf("a" to "b"), alternateTags = listOf(mapOf("a" to "b", "c" to "d")))
+        val index = index(f)
+        // the query contains both the canonical {a=b} and the alternate {a=b, c=d} tag sets
+        assertEquals(listOf(f), index.getAll(mapOf("a" to "b", "c" to "d")))
+    }
 }
 
 private fun index(vararg features: Feature) = FeatureTagsIndex(features.toList())
 
 private fun feature(
     tags: Map<String, String>,
-    keys: Set<String> = setOf()
+    keys: Set<String> = setOf(),
+    alternateTags: List<Map<String, String>> = listOf()
 ): Feature = BaseFeature(
     id = "id",
     tags = tags,
+    alternateTags = alternateTags,
     geometry = listOf(GeometryType.POINT),
     icon = null,
     imageURL = null,

@@ -188,6 +188,34 @@ class NSIPresetsJsonParserTest {
     }
 
     @Test
+    fun parses_matchTags_into_alternateTags() {
+        val features = parse("nsi_alternate_tags.json")
+        // same-key alternate taggings keep the brand's wikidata
+        val supermarket = features.byId("shop/supermarket/supermarket-1")
+        assertEquals(
+            listOf(
+                mapOf("brand:wikidata" to "Q111", "shop" to "convenience"),
+                mapOf("brand:wikidata" to "Q111", "shop" to "department_store")
+            ),
+            supermarket.alternateTags
+        )
+        // different-key alternate tagging
+        val agency = features.byId("office/government/agency-1")
+        assertEquals(
+            listOf(mapOf("operator:wikidata" to "Q222", "amenity" to "police")),
+            agency.alternateTags
+        )
+        // a matchTag identical to the canonical matching tags is redundant -> dropped
+        assertTrue(features.byId("shop/supermarket/redundant-1").alternateTags.isEmpty())
+    }
+
+    @Test
+    fun alternateTags_empty_when_no_matchTags() {
+        val features = parse("nsi_all_fields.json")
+        assertTrue(features.byId("amenity/fast_food/sandwich/arbys-3c08fb").alternateTags.isEmpty())
+    }
+
+    @Test
     fun parse_real_data() = runBlocking {
         val client = HttpClient(CIO) { expectSuccess = true }
 

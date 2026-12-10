@@ -801,6 +801,46 @@ class FeatureDictionaryTest {
             ).count()
         )
     }
+
+    @Test
+    fun find_brand_by_alternate_tags() {
+        val brand = feature(
+            id = "shop/supermarket/somebrand-1",
+            tags = mapOf("brand:wikidata" to "Q111", "shop" to "supermarket"),
+            alternateTags = listOf(mapOf("brand:wikidata" to "Q111", "shop" to "convenience")),
+            names = listOf("Some Brand"),
+            isSuggestion = true
+        )
+        val matches = dictionary(brand).getByTags(
+            tags = mapOf("brand:wikidata" to "Q111", "shop" to "convenience"),
+            languages = listOf(null)
+        )
+        assertEquals(listOf(brand), matches)
+    }
+
+    @Test
+    fun canonical_match_ranks_before_alternate_match() {
+        // same brand (QID) in two categories; the variety_store entry also matches department_store
+        // via alternateTags. The canonical department_store entry must rank first.
+        val canonical = feature(
+            id = "shop/department_store/muji-1",
+            tags = mapOf("brand:wikidata" to "Q708789", "shop" to "department_store"),
+            names = listOf("Muji (department store)"),
+            isSuggestion = true
+        )
+        val viaAlternate = feature(
+            id = "shop/variety_store/muji-2",
+            tags = mapOf("brand:wikidata" to "Q708789", "shop" to "variety_store"),
+            alternateTags = listOf(mapOf("brand:wikidata" to "Q708789", "shop" to "department_store")),
+            names = listOf("Muji (variety store)"),
+            isSuggestion = true
+        )
+        val matches = dictionary(viaAlternate, canonical).getByTags(
+            tags = mapOf("brand:wikidata" to "Q708789", "shop" to "department_store"),
+            languages = listOf(null)
+        )
+        assertEquals(listOf(canonical, viaAlternate), matches)
+    }
 }
 
 private fun dictionary(vararg entries: Feature) = FeatureDictionary(
@@ -811,6 +851,7 @@ private fun dictionary(vararg entries: Feature) = FeatureDictionary(
 private fun feature(
     id: String,
     tags: Map<String, String> = mapOf(),
+    alternateTags: List<Map<String, String>> = listOf(),
     geometries: List<GeometryType> = listOf(POINT),
     names: List<String>,
     terms: List<String> = listOf(),
@@ -826,6 +867,7 @@ private fun feature(
     val f = BaseFeature(
         id = id,
         tags = tags,
+        alternateTags = alternateTags,
         geometry = geometries,
         icon = null,
         imageURL = null,

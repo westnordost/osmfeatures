@@ -41,6 +41,12 @@
     "geometry": ["point", "area"],
     "tags": { "shop": "bakery" }
   },
+  "office/government": {
+    "name": "Government Office",
+    "icon": "maki-town-hall",
+    "geometry": ["point", "area"],
+    "tags": { "office": "government" }
+  },
   "public_transport/platform/bus_point": {
     "name": "Bus Stop",
     "geometry": ["point", "line", "area"],

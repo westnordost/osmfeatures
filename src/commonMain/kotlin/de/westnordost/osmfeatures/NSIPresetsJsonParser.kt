@@ -131,9 +131,20 @@ internal class NSIPresetsJsonParser(
 
         val addTags = tags + targetTags
 
+        // Alternate, less-desired taggings: keep the brand's identity (its QID) but swap the
+        // category for the alternate key/value, so the brand also matches elements tagged
+        // that way. Skip any that are identical to the canonical matching tags.
+        val alternateTags = item["matchTags"]?.jsonArray?.mapNotNull { matchTagElement ->
+            val kv = matchTagElement.jsonPrimitive.content.split('/', limit = 2)
+            if (kv.size != 2) return@mapNotNull null
+            val alternate = mapOf(tree.mainTag to qid, kv[0] to kv[1])
+            if (alternate == targetTags) null else alternate
+        }?.distinct() ?: emptyList()
+
         return BaseFeature(
             id = "$presetId/$itemId",
             tags = targetTags,
+            alternateTags = alternateTags,
             geometry = preset.geometry,
             icon = preset.icon,
             imageURL = wikidataLogos[qid],

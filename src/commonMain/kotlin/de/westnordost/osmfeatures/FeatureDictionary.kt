@@ -144,7 +144,11 @@ class FeatureDictionary internal constructor(
                 return@Comparator tagOrder
             }
 
-            // 2. if search is not limited by language, return matches not limited by language first
+            // 2. features matched by their canonical tags before those matched only via alternateTags
+            val canonicalOrder = b.matchesCanonically(tags).toInt() - a.matchesCanonically(tags).toInt()
+            if (canonicalOrder != 0) return@Comparator canonicalOrder
+
+            // 3. if search is not limited by language, return matches not limited by language first
             if (languagesOrDefault.size == 1 && languagesOrDefault[0] == null) {
                 val languageOrder = (
                     (b.includeCountryCodes.isEmpty() && b.excludeCountryCodes.isEmpty()).toInt()
@@ -153,7 +157,7 @@ class FeatureDictionary internal constructor(
                 if (languageOrder != 0) return@Comparator languageOrder
             }
 
-            // 3. features with more matching tags in addTags first
+            // 4. features with more matching tags in addTags first
             // https://github.com/openstreetmap/iD/issues/7927
             val numberOfMatchedAddTags = (
                 tags.entries.count { it in b.addTags.entries }
@@ -161,7 +165,7 @@ class FeatureDictionary internal constructor(
             )
             if (numberOfMatchedAddTags != 0) return@Comparator numberOfMatchedAddTags
 
-            // 4. features with higher matchScore first
+            // 5. features with higher matchScore first
             return@Comparator (100 * b.matchScore - 100 * a.matchScore).toInt()
         })
     }
@@ -486,6 +490,11 @@ private fun Feature.matches(countryCode: String?): Boolean {
 
 private fun Feature.matches(geometry: GeometryType?): Boolean =
     !(geometry != null && !this.geometry.contains(geometry))
+
+/** Whether this feature matches the given tags via its canonical [Feature.tags] (and [Feature.tagKeys]),
+ *  as opposed to only via one of its [Feature.alternateTags]. */
+private fun Feature.matchesCanonically(tags: Map<String, String>): Boolean =
+    this.tags.all { tags[it.key] == it.value } && this.tagKeys.all { tags.containsKey(it) }
 
 private fun Feature.getSearchableNames(): Sequence<String> = sequence {
     if (!isSearchable) return@sequence

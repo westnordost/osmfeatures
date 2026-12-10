@@ -1,0 +1,32 @@
+{
+  "nsi": {
+    "brands/shop/supermarket": {
+      "properties": { "path": "brands/shop/supermarket" },
+      "items": [
+        {
+          "displayName": "Some Supermarket",
+          "id": "supermarket-1",
+          "tags": { "brand": "Some Supermarket", "brand:wikidata": "Q111", "name": "Some Supermarket", "shop": "supermarket" },
+          "matchTags": ["shop/convenience", "shop/department_store"]
+        },
+        {
+          "displayName": "Redundant MatchTags",
+          "id": "redundant-1",
+          "tags": { "brand": "Redundant MatchTags", "brand:wikidata": "Q333", "name": "Redundant MatchTags", "shop": "supermarket" },
+          "matchTags": ["shop/supermarket"]
+        }
+      ]
+    },
+    "operators/office/government": {
+      "properties": { "path": "operators/office/government" },
+      "items": [
+        {
+          "displayName": "Some Agency",
+          "id": "agency-1",
+          "tags": { "office": "government", "operator": "Some Agency", "operator:wikidata": "Q222", "name": "Some Agency" },
+          "matchTags": ["amenity/police"]
+        }
+      ]
+    }
+  }
+}

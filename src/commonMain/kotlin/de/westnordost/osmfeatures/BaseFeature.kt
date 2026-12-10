@@ -4,6 +4,7 @@ package de.westnordost.osmfeatures
 data class BaseFeature(
     override val id: String,
     override val tags: Map<String, String>,
+    override val alternateTags: List<Map<String, String>> = listOf(),
     override val geometry: List<GeometryType>,
     override val icon: String? = null,
     override val imageURL: String? = null,

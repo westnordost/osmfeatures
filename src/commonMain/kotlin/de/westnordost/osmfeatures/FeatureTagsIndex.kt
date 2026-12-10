@@ -12,8 +12,9 @@ internal class FeatureTagsIndex(features: Collection<Feature>) {
 
     init {
         for (feature in features) {
-            val map = featureMap.getOrPut(feature.tags) { ArrayList(1) }
-            map.add(feature)
+            for (map in listOf(feature.tags) + feature.alternateTags) {
+                featureMap.getOrPut(map) { ArrayList(1) }.add(feature)
+            }
         }
         tree = ContainedMapTree(featureMap.keys)
     }
@@ -23,7 +24,10 @@ internal class FeatureTagsIndex(features: Collection<Feature>) {
         for (map in tree.getAll(tags)) {
             val features = featureMap[map].orEmpty()
             for (feature in features) {
-                if (feature.tagKeys.all { tags.containsKey(it) }) {
+                if (!feature.tagKeys.all { tags.containsKey(it) }) continue
+                // A feature with alternateTags may match via more than one tag set -> add it only
+                // once (by identity). Features without alternateTags are indexed under a single set.
+                if (feature.alternateTags.isEmpty() || result.none { it === feature }) {
                     result.add(feature)
                 }
             }
