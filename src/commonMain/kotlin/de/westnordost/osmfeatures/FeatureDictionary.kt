@@ -458,10 +458,15 @@ class FeatureDictionary internal constructor(
         fun create(
             presetsAccess: ResourceAccessAdapter,
             brandPresetsAccess: ResourceAccessAdapter? = null
-        ) = FeatureDictionary(
-            featureCollection = IDLocalizedFeatureCollection(presetsAccess),
-            brandFeatureCollection = brandPresetsAccess?.let { IDBrandPresetsFeatureCollection(it) }
-        )
+        ): FeatureDictionary {
+            val featureCollection = IDLocalizedFeatureCollection(presetsAccess)
+            return FeatureDictionary(
+                featureCollection = featureCollection,
+                brandFeatureCollection = brandPresetsAccess?.let {
+                    NSIBrandPresetsFeatureCollection(it, featureCollection.baseFeatures)
+                }
+            )
+        }
     }
 }
 

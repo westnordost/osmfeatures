@@ -33,7 +33,7 @@ class IDPresetsJsonParserTest {
         assertEquals(listOf("IT"), feature.excludeCountryCodes)
         assertEquals("foo", feature.name)
         assertEquals("abc", feature.icon)
-        assertEquals("someurl", feature.imageURL)
+        assertEquals(null, feature.imageURL)
         assertEquals(listOf("foo", "one", "two"), feature.names)
         assertEquals(listOf("1", "2"), feature.terms)
         assertEquals(0.5f, feature.matchScore, 0.001f)
@@ -106,19 +106,6 @@ class IDPresetsJsonParserTest {
         val features = IDPresetsJsonParser().parse(presets)
         // should not crash etc
         assertTrue(features.size > 1000)
-    }
-
-    @Test
-    fun parse_real_brand_data() = runBlocking {
-        val client = HttpClient(CIO) { expectSuccess = true }
-
-        val presets = client
-            .get("https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/presets/nsi-id-presets.min.json")
-            .bodyAsText()
-
-        val features = IDPresetsJsonParser().parse(presets)
-        // should not crash etc
-        assertTrue(features.size > 20000)
     }
 
     private fun parseResource(file: String): List<BaseFeature> =

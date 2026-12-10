@@ -1,0 +1,84 @@
+{
+  "nsi": {
+    "brands/amenity/fast_food": {
+      "properties": { "path": "brands/amenity/fast_food" },
+      "items": [
+        {
+          "displayName": "Arby's",
+          "id": "arbys-3c08fb",
+          "locationSet": { "include": ["de", "gb"], "exclude": ["it"] },
+          "tags": { "amenity": "fast_food", "brand": "Arby's", "brand:wikidata": "Q630866", "cuisine": "sandwich", "name": "Arby's", "takeaway": "yes" },
+          "matchNames": ["arbys"],
+          "preserveTags": ["^name"]
+        },
+        {
+          "displayName": "No Wikidata",
+          "id": "nowikidata-000000",
+          "tags": { "amenity": "fast_food", "brand": "No Wikidata", "name": "No Wikidata" }
+        },
+        {
+          "displayName": "Dissolved Brand",
+          "id": "blurb-111111",
+          "locationSet": { "include": ["001"] },
+          "tags": { "amenity": "fast_food", "brand": "Dissolved Brand", "brand:wikidata": "Q999999", "name": "Dissolved Brand" }
+        },
+        {
+          "displayName": "Unsupported Location",
+          "id": "badloc-555555",
+          "locationSet": { "include": ["us-baltimore_and_dc.geojson"] },
+          "tags": { "amenity": "fast_food", "brand": "X", "brand:wikidata": "Q45678", "name": "X" }
+        },
+        {
+          "displayName": "LatLon Location",
+          "id": "latlon-666666",
+          "locationSet": { "include": [[-71, 42, 100]] },
+          "tags": { "amenity": "fast_food", "brand": "Y", "brand:wikidata": "Q56789", "name": "Y" }
+        }
+      ]
+    },
+    "brands/shop/supermarket": {
+      "properties": { "path": "brands/shop/supermarket", "preserveTags": ["^operator$"] },
+      "items": [
+        {
+          "displayName": "Aldi",
+          "id": "aldi-3a2eb7",
+          "locationSet": { "include": ["us-ny.geojson"] },
+          "tags": { "brand": "Aldi", "brand:wikidata": "Q41171373", "name": "Aldi", "shop": "supermarket" }
+        }
+      ]
+    },
+    "transit/highway/bus_stop": {
+      "properties": { "path": "transit/highway/bus_stop" },
+      "items": [
+        {
+          "displayName": "Some Bus Network",
+          "id": "busnet-222222",
+          "locationSet": { "include": ["150"] },
+          "tags": { "highway": "bus_stop", "network": "Some Bus Network", "network:wikidata": "Q12345" }
+        }
+      ]
+    },
+    "operators/amenity/school": {
+      "properties": { "path": "operators/amenity/school" },
+      "items": [
+        {
+          "displayName": "Some School Operator",
+          "id": "schoolop-333333",
+          "locationSet": { "include": ["de"] },
+          "tags": { "amenity": "school", "operator": "Some School Operator", "operator:wikidata": "Q23456", "name": "Some School Operator" }
+        }
+      ]
+    },
+    "transit/route/ferry": {
+      "properties": { "path": "transit/route/ferry" },
+      "items": [
+        {
+          "displayName": "Some Ferry",
+          "id": "ferry-444444",
+          "locationSet": { "include": ["001"] },
+          "tags": { "route": "ferry", "network": "Some Ferry", "network:wikidata": "Q34567", "name": "Some Ferry" }
+        }
+      ]
+    }
+  }
+}

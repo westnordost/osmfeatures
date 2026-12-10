@@ -12,23 +12,31 @@ It is currently used in [StreetComplete](https://github.com/streetcomplete/stree
 
 ## Usage
 
-Add [de.westnordost:osmfeatures:8.0.0](https://mvnrepository.com/artifact/de.westnordost/osmfeatures/8.0.0) as a Maven dependency or download the jar from there.
+Add [de.westnordost:osmfeatures:9.0.0](https://mvnrepository.com/artifact/de.westnordost/osmfeatures/9.0.0) as a Maven dependency or download the jar from there.
 
 ### Get the data
 
 The data for the dictionary is not maintained in this repository.
 It actually uses the [preset data from iD](https://github.com/openstreetmap/id-tagging-schema/blob/main/dist/presets.json),  [its translations](https://github.com/openstreetmap/id-tagging-schema/tree/main/dist/translations)
-and optionally additionally the brand preset data from the [name suggestion index](https://github.com/osmlab/name-suggestion-index). 
-Each are &copy; iD contributors, licensed under the ISC license.
+and optionally additionally the brand data from the [name suggestion index](https://github.com/osmlab/name-suggestion-index) (NSI).
+The iD data is &copy; iD contributors, licensed under the ISC license; the NSI data is licensed under the BSD 3-Clause license.
 
 
-So, just dump all the translations and the presets.json into the same directory. To be always 
-up-to-date, it is advisable to have an automatic build task that fetches the current version of the 
+For the iD presets, just dump all the translations and the presets.json into the same directory. To be always
+up-to-date, it is advisable to have an automatic build task that fetches the current version of the
 presets from the repository.
+
+The brand data is expected in the NSI's own [`nsi.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/json/nsi.json)
+format, together with the NSI's [`trees.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/json/trees.json)
+and optionally [`dissolved.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@9.0.20261121/dist/wikidata/dissolved.json)
+(in order to mark closed businesses as not searchable)
+Because the NSI is quite large, region-specific entries may be split into separate files of the same
+format named e.g. `nsi-DE.json`, `nsi-US-NY.json`. These are loaded lazily on demand depending on 
+the country you search for additionally to the main `nsi.json`.
 
 The app for which this library was developed (StreetComplete), uses the following tasks:
 - [UpdatePresetsTask.kt](https://github.com/streetcomplete/StreetComplete/blob/master/buildSrc/src/main/java/UpdatePresetsTask.kt) to download presets and selected translations
-- [UpdateNsiPresetsTask.kt](https://github.com/streetcomplete/StreetComplete/blob/master/buildSrc/src/main/java/UpdateNsiPresetsTask.kt) to download the brand presets from the [name suggestion index](https://github.com/osmlab/name-suggestion-index)
+- [UpdateNsiPresetsTask.kt](https://github.com/streetcomplete/StreetComplete/blob/master/buildSrc/src/main/java/UpdateNsiPresetsTask.kt) to download the brand data from the [name suggestion index](https://github.com/osmlab/name-suggestion-index)
 
 ### Initialize dictionary
 
@@ -42,7 +50,7 @@ For Android, use
 val dictionary = FeatureDictionary.create(assetManager, "path/within/assets/folder/to/data")
 ```
 
-If brand features from the [name suggestion index](https://github.com/osmlab/name-suggestion-index) should be included in the dictionary, you can specify the path to these presets as a third parameter. These will be loaded on-demand depending on for which countries you search for.
+If brand features from the [name suggestion index](https://github.com/osmlab/name-suggestion-index) should be included in the dictionary, you can specify the path to the brand data (`nsi.json`) as a third parameter. These will be loaded on-demand depending on for which countries you search for.
 
 Translations will also be loaded on demand when first querying features using a certain language.
 
