@@ -54,17 +54,28 @@ internal class NSIPresetsJsonParser(
             val tree = trees[t] ?: continue
             val kv = "$k/$v"
 
-            val categoryPreserveTags = category["properties"]
-                ?.jsonObject
+            val properties = category["properties"]?.jsonObject
+            val categoryPreserveTags = properties
                 ?.get("preserveTags")?.jsonArray
                 ?.map { Regex(it.jsonPrimitive.content) }
+
+            // Name patterns that must not be matched in this category (generic or overly-common
+            // names). Applied to the name-like tag values only.
+            val categoryExclude = properties
+                ?.get("exclude")?.jsonObject
+                ?.let { exclude ->
+                    val patterns =
+                        (exclude["generic"]?.jsonArray ?: emptyList()) +
+                        (exclude["named"]?.jsonArray ?: emptyList())
+                    patterns.map { Regex(it.jsonPrimitive.content, RegexOption.IGNORE_CASE) }
+                } ?: emptyList()
 
             // Ferry hack! ⛴ transit/route/ferry exists as two iD presets: `type/route/ferry`
             // (a relation) and `route/ferry` (a way), so each item is generated twice.
             if (tkv == "transit/route/ferry") {
                 val parentPresets = idPresets.filterKeys { it.startsWith("route/ferry") }
                 for (itemElement in items) {
-                    val feature = parseItem(itemElement.jsonObject, k, tree, parentPresets, categoryPreserveTags)
+                    val feature = parseItem(itemElement.jsonObject, k, tree, parentPresets, categoryPreserveTags, categoryExclude)
                     if (feature != null) result.add(feature)
                 }
             }
@@ -76,7 +87,7 @@ internal class NSIPresetsJsonParser(
             }
             val parentPresets = idPresets.filterKeys { it.startsWith(presetPath) }
             for (itemElement in items) {
-                val feature = parseItem(itemElement.jsonObject, k, tree, parentPresets, categoryPreserveTags)
+                val feature = parseItem(itemElement.jsonObject, k, tree, parentPresets, categoryPreserveTags, categoryExclude)
                 if (feature != null) result.add(feature)
             }
         }
@@ -88,7 +99,8 @@ internal class NSIPresetsJsonParser(
         k: String,
         tree: NsiTree,
         parentPresets: Map<String, BaseFeature>,
-        categoryPreserveTags: List<Regex>?
+        categoryPreserveTags: List<Regex>?,
+        categoryExclude: List<Regex>
     ): BaseFeature? {
         val itemId = item["id"]?.jsonPrimitive?.contentOrNull ?: return null
         val tags = item["tags"]?.jsonObject?.mapValues { it.value.jsonPrimitive.content }
@@ -112,7 +124,7 @@ internal class NSIPresetsJsonParser(
         }
 
         val displayName = item["displayName"]?.jsonPrimitive?.contentOrNull ?: return null
-        val terms = collectTerms(item["matchNames"]?.jsonArray, tags, tree.primaryName, tree.alternateName)
+        val terms = collectTerms(item["matchNames"]?.jsonArray, tags, tree.primaryName, tree.alternateName, categoryExclude)
 
         val locationSet = item["locationSet"]?.jsonObject
         val include = locationSet?.get("include")?.jsonArray
@@ -169,12 +181,14 @@ internal class NSIPresetsJsonParser(
     companion object {
 
         /** Collects search terms: the item's matchNames plus the values of name-like tags.
-         *  Mirrors the NSI's `collectTerms`. */
+         *  Mirrors the NSI's `collectTerms`. Name-like tag values matching the category's [exclude]
+         *  patterns are skipped (generic / overly-common names) */
         private fun collectTerms(
             matchNames: JsonArray?,
             tags: Map<String, String>,
             primaryNameLikeTags: Regex,
             alternativeNameLikeTags: Regex,
+            exclude: List<Regex>,
         ): List<String> {
             val terms = LinkedHashSet<String>()
             matchNames?.forEach { terms.add(it.jsonPrimitive.content) }
@@ -183,6 +197,7 @@ internal class NSIPresetsJsonParser(
                 if (osmKey == "name") continue
                 if (NOT_NAME.containsMatchIn(osmKey)) continue
                 if (primaryNameLikeTags.containsMatchIn(osmKey) || alternativeNameLikeTags.containsMatchIn(osmKey)) {
+                    if (exclude.any { it.containsMatchIn(value) }) continue
                     terms.add(value.lowercase())
                 }
             }

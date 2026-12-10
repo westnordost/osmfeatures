@@ -216,6 +216,26 @@ class NSIPresetsJsonParserTest {
     }
 
     @Test
+    fun excludes_generic_and_common_name_terms() {
+        val features = parse("nsi_exclude.json")
+        val brand1 = features.byId("shop/supermarket/brand-1")
+        // alt_name=Supermarket (generic) and operator=City Market (named) are excluded from terms,
+        // but matchNames are kept (as in the NSI) and the non-excluded brand term remains
+        assertEquals(listOf("city market", "some brand"), brand1.terms)
+        assertEquals(listOf("Some Brand"), brand1.names)
+    }
+
+    @Test
+    fun exclude_does_not_remove_displayName() {
+        val features = parse("nsi_exclude.json")
+        val brand2 = features.byId("shop/supermarket/brand-2")
+        // displayName matches an exclude pattern but is kept (only terms are filtered)
+        assertEquals(listOf("City Market"), brand2.names)
+        // the brand term is excluded and there are no matchNames -> no terms
+        assertTrue(brand2.terms.isEmpty())
+    }
+
+    @Test
     fun parse_real_data() = runBlocking {
         val client = HttpClient(CIO) { expectSuccess = true }
 

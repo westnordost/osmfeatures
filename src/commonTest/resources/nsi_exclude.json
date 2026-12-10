@@ -1,0 +1,40 @@
+{
+  "nsi": {
+    "brands/shop/supermarket": {
+      "properties": {
+        "path": "brands/shop/supermarket",
+        "exclude": {
+          "generic": ["^supermarket$"],
+          "named": ["^city market$"]
+        }
+      },
+      "items": [
+        {
+          "displayName": "Some Brand",
+          "id": "brand-1",
+          "locationSet": { "include": ["001"] },
+          "tags": {
+            "brand": "Some Brand",
+            "brand:wikidata": "Q111",
+            "name": "Some Brand",
+            "shop": "supermarket",
+            "alt_name": "Supermarket",
+            "operator": "City Market"
+          },
+          "matchNames": ["city market"]
+        },
+        {
+          "displayName": "City Market",
+          "id": "brand-2",
+          "locationSet": { "include": ["001"] },
+          "tags": {
+            "brand": "City Market",
+            "brand:wikidata": "Q222",
+            "name": "City Market",
+            "shop": "supermarket"
+          }
+        }
+      ]
+    }
+  }
+}
