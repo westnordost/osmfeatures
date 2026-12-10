@@ -9,6 +9,7 @@ import kotlinx.coroutines.runBlocking
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class NSIPresetsJsonParserTest {
@@ -19,8 +20,12 @@ class NSIPresetsJsonParserTest {
 
     private val trees = useResource("nsi_trees_min.json") { NSITreesJsonParser().parse(it) }
 
-    private fun parse(file: String, dissolvedItemIds: Set<String> = emptySet()): List<BaseFeature> =
-        useResource(file) { NSIPresetsJsonParser(idPresets, trees, dissolvedItemIds).parse(it) }
+    private fun parse(
+        file: String,
+        dissolvedItemIds: Set<String> = emptySet(),
+        wikidataLogos: Map<String, String> = emptyMap()
+    ): List<BaseFeature> =
+        useResource(file) { NSIPresetsJsonParser(idPresets, trees, dissolvedItemIds, wikidataLogos).parse(it) }
 
     private fun List<BaseFeature>.byId(id: String): BaseFeature = first { it.id == id }
 
@@ -162,6 +167,24 @@ class NSIPresetsJsonParserTest {
         val features = parse("nsi_all_fields.json", dissolvedItemIds = setOf("blurb-111111"))
         assertFalse(features.byId("amenity/fast_food/blurb-111111").isSearchable)
         assertTrue(features.byId("amenity/fast_food/sandwich/arbys-3c08fb").isSearchable)
+    }
+
+    @Test
+    fun populates_imageURL_from_wikidata_logos() {
+        val logos = useResource("nsi_wikidata.json") { NSIWikidataJsonParser().parse(it) }
+        val features = parse("nsi_all_fields.json", wikidataLogos = logos)
+        assertEquals(
+            "https://example.com/arbys-facebook.png",
+            features.byId("amenity/fast_food/sandwich/arbys-3c08fb").imageURL
+        )
+        // blurb's QID is not in the wikidata logos -> no image
+        assertNull(features.byId("amenity/fast_food/blurb-111111").imageURL)
+    }
+
+    @Test
+    fun imageURL_is_null_without_wikidata() {
+        val features = parse("nsi_all_fields.json")
+        assertNull(features.byId("amenity/fast_food/sandwich/arbys-3c08fb").imageURL)
     }
 
     @Test

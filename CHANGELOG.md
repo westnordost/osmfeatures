@@ -8,7 +8,10 @@
   [`trees.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/json/trees.json)
   into the brand data directory to load it. Optionally, place
   [`dissolved.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/wikidata/dissolved.json)
-  in order to mark dissolved businesses as not searchable.
+  in order to mark dissolved businesses as not searchable. Also optionally, place
+  [`wikidata.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/wikidata/wikidata.json)
+  in order to supply brand logo image URLs (`Feature.imageURL`) - it is very large, you may want to
+  strip it down first.
 
 # 8.0.0
 

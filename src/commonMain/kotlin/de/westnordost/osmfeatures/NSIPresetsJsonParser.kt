@@ -15,8 +15,10 @@ import kotlin.collections.iterator
  * The NSI only defines the brand/operator/network-specific data (name, tags, location). The
  * category it belongs to (e.g. `amenity=fast_food`) is described by an iD preset, which supplies
  * the geometry, icon and the tags that identify the category. So, the already parsed [idPresets]
- * are required as input. Furthermore, The per-tree configuration [trees] (see [NSITreesJsonParser])
- * and [dissolvedItemIds] (see [NSIDissolvedJsonParser]) are required.
+ * are required as input. Furthermore, the per-tree configuration [trees] (see [NSITreesJsonParser])
+ * is required. Optionally, [dissolvedItemIds] (see [NSIDissolvedJsonParser]) marks dissolved
+ * businesses as not searchable and [wikidataLogos] (see [NSIWikidataJsonParser]) supplies the
+ * [Feature.imageURL] logo for each brand's Wikidata QID.
  *
  * This mirrors what the NSI's own `buildIDPresets` does when it generates iD-format presets, see
  * https://github.com/osmlab/name-suggestion-index/blob/main/lib/presets_id.ts
@@ -25,7 +27,8 @@ import kotlin.collections.iterator
 internal class NSIPresetsJsonParser(
     private val idPresets: Map<String, BaseFeature>,
     private val trees: Map<String, NsiTree>,
-    private val dissolvedItemIds: Set<String> = emptySet()
+    private val dissolvedItemIds: Set<String> = emptySet(),
+    private val wikidataLogos: Map<String, String> = emptyMap()
 ) {
 
     @OptIn(ExperimentalSerializationApi::class)
@@ -133,6 +136,7 @@ internal class NSIPresetsJsonParser(
             tags = targetTags,
             geometry = preset.geometry,
             icon = preset.icon,
+            imageURL = wikidataLogos[qid],
             names = listOf(displayName),
             terms = terms,
             includeCountryCodes = includeCountryCodes,

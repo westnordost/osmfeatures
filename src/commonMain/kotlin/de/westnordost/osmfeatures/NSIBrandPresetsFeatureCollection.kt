@@ -4,7 +4,7 @@ package de.westnordost.osmfeatures
  *
  * The base path is defined via the given ResourceAccessAdapter. In the base path, it is expected
  * that there is a `nsi.json`, a `trees.json` and optionally a `dissolved.json` to mark dissolved
- * businesses correctly as not searchable.
+ * businesses correctly as not searchable and a `wikidata.json` to supply brand logo image URLs.
  *
  * Additionally, it is possible to place more files like e.g. `nsi-DE.json`, `nsi-US-NY.json` into
  * the directory which will be loaded lazily on demand.
@@ -19,6 +19,8 @@ internal class NSIBrandPresetsFeatureCollection(
     private val dissolvedItemIds: Set<String> by lazy { loadDissolvedItemIds() }
 
     private val trees: Map<String, NsiTree> by lazy { loadTrees() }
+
+    private val wikidataLogos: Map<String, String> by lazy { loadWikidataLogos() }
 
     init {
         getOrLoadPerCountryFeatures(null)
@@ -49,7 +51,7 @@ internal class NSIBrandPresetsFeatureCollection(
         val filename = getNsiFileName(countryCode)
         if (!fileAccess.exists(filename)) return emptyList()
         return fileAccess.open(filename).use { source ->
-            NSIPresetsJsonParser(idPresets, trees, dissolvedItemIds).parse(source)
+            NSIPresetsJsonParser(idPresets, trees, dissolvedItemIds, wikidataLogos).parse(source)
         }
     }
 
@@ -65,11 +67,19 @@ internal class NSIBrandPresetsFeatureCollection(
         }
     }
 
+    private fun loadWikidataLogos(): Map<String, String> {
+        if (!fileAccess.exists(WIKIDATA_FILE)) return emptyMap()
+        return fileAccess.open(WIKIDATA_FILE).use { source ->
+            NSIWikidataJsonParser().parse(source)
+        }
+    }
+
     private fun getNsiFileName(countryCode: String?): String =
         if (countryCode == null) "nsi.json" else "nsi-$countryCode.json"
 
     companion object {
         private const val TREES_FILE = "trees.json"
         private const val DISSOLVED_FILE = "dissolved.json"
+        private const val WIKIDATA_FILE = "wikidata.json"
     }
 }

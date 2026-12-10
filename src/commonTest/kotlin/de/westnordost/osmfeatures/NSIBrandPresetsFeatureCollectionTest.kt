@@ -2,6 +2,7 @@ package de.westnordost.osmfeatures
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class NSIBrandPresetsFeatureCollectionTest {
 
@@ -63,5 +64,25 @@ class NSIBrandPresetsFeatureCollectionTest {
         }, idPresets)
         assertEquals(false, c.get("amenity/fast_food/blurb-111111", listOf(null))?.isSearchable)
         assertEquals(true, c.get("shop/supermarket/aldi-3a2eb7", listOf(null))?.isSearchable)
+    }
+
+    @Test
+    fun loads_brand_logos_from_wikidata() {
+        val c = NSIBrandPresetsFeatureCollection(object : ResourceAccessAdapter {
+            override fun exists(name: String) =
+                name == "nsi.json" || name == "trees.json" || name == "wikidata.json"
+            override fun open(name: String) = when (name) {
+                "nsi.json" -> resource("nsi_min.json")
+                "trees.json" -> resource("nsi_trees_min.json")
+                "wikidata.json" -> resource("nsi_wikidata.json")
+                else -> throw Exception("File not found")
+            }
+        }, idPresets)
+        assertEquals(
+            "https://example.com/arbys-facebook.png",
+            c.get("amenity/fast_food/sandwich/arbys-3c08fb", listOf(null))?.imageURL
+        )
+        // Aldi's QID is not in the wikidata logos -> no image
+        assertNull(c.get("shop/supermarket/aldi-3a2eb7", listOf(null))?.imageURL)
     }
 }
