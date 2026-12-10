@@ -23,6 +23,12 @@
     "geometry": ["point", "area"],
     "tags": { "amenity": "fast_food", "cuisine": "ice_cream" }
   },
+  "shop": {
+    "name": "Shop",
+    "geometry": ["point", "area"],
+    "tags": { "shop": "*" },
+    "searchable": false
+  },
   "shop/supermarket": {
     "name": "Supermarket",
     "icon": "maki-grocery",

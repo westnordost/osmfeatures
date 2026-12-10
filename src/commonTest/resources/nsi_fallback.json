@@ -1,0 +1,15 @@
+{
+  "nsi": {
+    "brands/shop/truck_repair": {
+      "properties": { "path": "brands/shop/truck_repair" },
+      "items": [
+        {
+          "displayName": "DAF",
+          "id": "daf-f0ee07",
+          "locationSet": { "include": ["001"] },
+          "tags": { "brand": "DAF", "brand:wikidata": "Q27489", "name": "DAF", "shop": "truck_repair" }
+        }
+      ]
+    }
+  }
+}

@@ -126,6 +126,8 @@ internal class NSIPresetsJsonParser(
             ?: categoryPreserveTags
             ?: emptyList()
 
+        val addTags = tags + targetTags
+
         return BaseFeature(
             id = "$presetId/$itemId",
             tags = targetTags,
@@ -138,8 +140,14 @@ internal class NSIPresetsJsonParser(
             isSearchable = itemId !in dissolvedItemIds,
             matchScore = 2.0f,
             isSuggestion = true,
-            addTags = tags + targetTags,
+            addTags = addTags,
             preserveTags = preserveTags,
+            // Inherit the parent's wildcard keys (e.g. `shop` from a generic `shop=*` preset) so the
+            // brand matches any element carrying that key. addTags/removeTags are concrete (the item
+            // supplies the actual value, e.g. shop=truck_repair), so they need no wildcard keys.
+            tagKeys = preset.tagKeys,
+            addTagKeys = emptySet(),
+            removeTagKeys = emptySet(),
         )
     }
 

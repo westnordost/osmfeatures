@@ -55,6 +55,20 @@ class NSIPresetsJsonParserTest {
         assertEquals("temaki-ice-cream", feature.icon)
     }
 
+    @Test
+    fun falls_back_to_generic_parent_preset_inheriting_its_wildcard_tag_keys() {
+        // shop/truck_repair has no specific iD preset, so it falls back to the generic `shop`
+        // preset (shop=*). The brand should then match any shop (tagKeys) carrying its wikidata,
+        // while the concrete shop=truck_repair is only applied via addTags.
+        val feature = parse("nsi_fallback.json").byId("shop/daf-f0ee07")
+        assertEquals(mapOf("brand:wikidata" to "Q27489"), feature.tags)
+        assertEquals(setOf("shop"), feature.tagKeys)
+        assertEquals(
+            mapOf("brand" to "DAF", "brand:wikidata" to "Q27489", "name" to "DAF", "shop" to "truck_repair"),
+            feature.addTags
+        )
+    }
+
     //endregion
 
     @Test
