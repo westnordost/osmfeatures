@@ -3,6 +3,7 @@ package de.westnordost.osmfeatures
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 import de.westnordost.osmfeatures.GeometryType.*
 
@@ -766,37 +767,38 @@ class FeatureDictionaryTest {
         assertEquals(1, matches3.count())
         assertEquals("Chinese Restaurant", matches3.first().name)
 
+        // highway/hitchhiking is a country-specific preset (locationSet include only a few
+        // countries), so it is returned for an included country but not for others.
         assertEquals(
-            "amenity/post_box",
+            "highway/hitchhiking",
             dictionary.getByTags(
-                tags = mapOf("amenity" to "post_box"),
+                tags = mapOf("highway" to "hitchhiking"),
+                languages = listOf("en"),
+                country = "DE"
+            ).single().id
+        )
+        assertTrue(
+            dictionary.getByTags(
+                tags = mapOf("highway" to "hitchhiking"),
+                languages = listOf("en"),
+                country = "US"
+            ).none { it.id == "highway/hitchhiking" }
+        )
+        assertEquals(
+            "highway/hitchhiking",
+            dictionary.getByTerm(
+                search = "Signed Hitchhiking",
                 languages = listOf("en"),
                 country = "DE"
             ).single().id
         )
         assertEquals(
-            "amenity/post_box/post_box-US",
-            dictionary.getByTags(
-                tags = mapOf("amenity" to "post_box"),
+            0,
+            dictionary.getByTerm(
+                search = "Signed Hitchhiking",
                 languages = listOf("en"),
                 country = "US"
-            ).single().id
-        )
-        assertEquals(
-            "amenity/post_box",
-            dictionary.getByTerm(
-                search = "Mail Drop Box",
-                languages = listOf("en"),
-                country = "DE"
-            ).single().id
-        )
-        assertEquals(
-            "amenity/post_box/post_box-US",
-            dictionary.getByTerm(
-                search = "Mail Drop Box",
-                languages = listOf("en"),
-                country = "US"
-            ).single().id
+            ).count()
         )
     }
 }

@@ -1,0 +1,29 @@
+{
+  "nsi": {
+    "brands/amenity/fast_food": {
+      "properties": { "path": "brands/amenity/fast_food" },
+      "items": [
+        {
+          "displayName": "Generic Fast Food",
+          "id": "generic-fastfood-000001",
+          "tags": { "amenity": "fast_food", "brand": "Generic Fast Food", "brand:wikidata": "Q100001", "name": "Generic Fast Food" }
+        },
+        {
+          "displayName": "Sandwich Place",
+          "id": "sandwich-place-000002",
+          "tags": { "amenity": "fast_food", "brand": "Sandwich Place", "brand:wikidata": "Q100002", "cuisine": "sandwich", "name": "Sandwich Place" }
+        },
+        {
+          "displayName": "Multi Cuisine",
+          "id": "multi-cuisine-000003",
+          "tags": { "amenity": "fast_food", "brand": "Multi Cuisine", "brand:wikidata": "Q100003", "cuisine": "sandwich;burger;ice_cream", "name": "Multi Cuisine" }
+        },
+        {
+          "displayName": "Ice Cream First",
+          "id": "icecream-first-000004",
+          "tags": { "amenity": "fast_food", "brand": "Ice Cream First", "brand:wikidata": "Q100004", "cuisine": "ice_cream;burger;sandwich", "name": "Ice Cream First" }
+        }
+      ]
+    }
+  }
+}

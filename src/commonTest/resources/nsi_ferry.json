@@ -1,0 +1,15 @@
+{
+  "nsi": {
+    "transit/route/ferry": {
+      "properties": { "path": "transit/route/ferry" },
+      "items": [
+        {
+          "displayName": "Some Ferry",
+          "id": "ferry-444444",
+          "locationSet": { "include": ["001"] },
+          "tags": { "route": "ferry", "network": "Some Ferry", "network:wikidata": "Q34567", "name": "Some Ferry" }
+        }
+      ]
+    }
+  }
+}

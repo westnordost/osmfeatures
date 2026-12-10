@@ -1,0 +1,64 @@
+{
+  "nsi": {
+    "brands/amenity": {
+      "properties": { "path": "brands/amenity" },
+      "items": [
+        {
+          "displayName": "Invalid TKV",
+          "id": "invalid-tkv-1",
+          "tags": { "amenity": "fast_food", "brand": "X", "brand:wikidata": "Q1", "name": "X" }
+        }
+      ]
+    },
+    "unknowntree/amenity/fast_food": {
+      "properties": { "path": "unknowntree/amenity/fast_food" },
+      "items": [
+        {
+          "displayName": "Unknown Tree",
+          "id": "unknown-tree-1",
+          "tags": { "amenity": "fast_food", "brand": "X", "brand:wikidata": "Q1", "name": "X" }
+        }
+      ]
+    },
+    "brands/amenity/fast_food": {
+      "properties": { "path": "brands/amenity/fast_food" },
+      "items": [
+        {
+          "displayName": "No Tags",
+          "id": "no-tags-1",
+        },
+        {
+          "id": "no-displayname-1",
+          "tags": { "amenity": "fast_food", "brand": "X", "brand:wikidata": "Q1", "name": "X" }
+        },
+        {
+          "displayName": "No Wikidata",
+          "id": "no-wikidata-1",
+          "tags": { "amenity": "fast_food", "brand": "X", "name": "X" }
+        },
+        {
+          "displayName": "Unsupported Location",
+          "id": "bad-loc-1",
+          "locationSet": { "include": ["us-baltimore_and_dc.geojson"] },
+          "tags": { "amenity": "fast_food", "brand": "X", "brand:wikidata": "Q1", "name": "X" }
+        },
+        {
+          "displayName": "LatLon Location",
+          "id": "lat-lon-1",
+          "locationSet": { "include": [[-71, 42, 100]] },
+          "tags": { "amenity": "fast_food", "brand": "X", "brand:wikidata": "Q1", "name": "X" }
+        }
+      ]
+    },
+    "brands/amenity/does_not_exist": {
+      "properties": { "path": "brands/amenity/does_not_exist" },
+      "items": [
+        {
+          "displayName": "No Parent Preset",
+          "id": "no-parent-1",
+          "tags": { "amenity": "does_not_exist", "brand": "X", "brand:wikidata": "Q1", "name": "X" }
+        }
+      ]
+    }
+  }
+}

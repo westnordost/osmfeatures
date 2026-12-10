@@ -11,6 +11,18 @@
     "geometry": ["point", "area"],
     "tags": { "amenity": "fast_food", "cuisine": "sandwich" }
   },
+  "amenity/fast_food/burger": {
+    "name": "Burger Fast Food",
+    "icon": "maki-fast-food",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "fast_food", "cuisine": "burger" }
+  },
+  "amenity/fast_food/ice_cream": {
+    "name": "Ice Cream Fast Food",
+    "icon": "temaki-ice-cream",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "fast_food", "cuisine": "ice_cream" }
+  },
   "shop/supermarket": {
     "name": "Supermarket",
     "icon": "maki-grocery",
