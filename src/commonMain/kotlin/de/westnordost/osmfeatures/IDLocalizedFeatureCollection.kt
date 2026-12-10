@@ -93,5 +93,5 @@ private fun LocalizedFeature.mergedWith(fallback: Feature?): Feature {
 
     if (names == newNames && terms == newTerms) return this
 
-    return copy(names = newNames, terms = newTerms);
+    return copy(names = newNames, terms = newTerms)
 }
