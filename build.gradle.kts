@@ -1,10 +1,8 @@
-import com.android.build.api.dsl.androidLibrary
-
 plugins {
-    id("org.jetbrains.kotlin.multiplatform") version "2.4.0"
-    id("com.android.kotlin.multiplatform.library") version "8.12.3"
+    id("org.jetbrains.kotlin.multiplatform") version "2.5.0"
+    id("com.android.kotlin.multiplatform.library") version "9.5.3"
     id("com.vanniktech.maven.publish") version "0.37.0"
-    id("org.jetbrains.dokka") version "2.2.0"
+    id("org.jetbrains.dokka") version "2.3.1"
 }
 
 group = "de.westnordost"
@@ -13,10 +11,12 @@ version = "9.0.0"
 kotlin {
     jvm()
 
-    androidLibrary {
+    android {
         namespace = "de.westnordost.osmfeatures"
-        compileSdk = 36
+        compileSdk = 37
         minSdk = 21
+
+        withHostTest {}
     }
 
     iosSimulatorArm64()

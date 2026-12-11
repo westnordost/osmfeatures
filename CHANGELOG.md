@@ -11,7 +11,8 @@
   in order to mark dissolved businesses as not searchable. Also optionally, place
   [`wikidata.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/wikidata/wikidata.json)
   in order to supply brand logo image URLs (`Feature.imageURL`) - it is very large, you may want to
-  strip it down first.
+  strip it down first. (#35)
+- add public FeatureDictionary.create taking ResourceAccessAdapters (#34), by @sargunv
 
 # 8.0.0
 
