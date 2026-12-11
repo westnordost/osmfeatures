@@ -1,0 +1,37 @@
+{
+  "nsi": {
+    "brands/shop/supermarket": {
+      "properties": { "path": "brands/shop/supermarket", "preserveTags": ["^operator$"] },
+      "items": [
+        {
+          "displayName": "Aldi",
+          "id": "aldi-3a2eb7",
+          "locationSet": { "include": ["us-ny.geojson"] },
+          "tags": { "brand": "Aldi", "brand:wikidata": "Q41171373", "name": "Aldi", "shop": "supermarket" }
+        }
+      ]
+    },
+    "transit/highway/bus_stop": {
+      "properties": { "path": "transit/highway/bus_stop" },
+      "items": [
+        {
+          "displayName": "Some Bus Network",
+          "id": "busnet-222222",
+          "locationSet": { "include": ["150"] },
+          "tags": { "highway": "bus_stop", "network": "Some Bus Network", "network:wikidata": "Q12345" }
+        }
+      ]
+    },
+    "operators/amenity/school": {
+      "properties": { "path": "operators/amenity/school" },
+      "items": [
+        {
+          "displayName": "Some School Operator",
+          "id": "schoolop-333333",
+          "locationSet": { "include": ["de"] },
+          "tags": { "amenity": "school", "operator": "Some School Operator", "operator:wikidata": "Q23456", "name": "Some School Operator" }
+        }
+      ]
+    }
+  }
+}

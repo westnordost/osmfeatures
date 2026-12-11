@@ -21,6 +21,8 @@ internal class IDLocalizedFeatureCollection(
         featuresById = loadFeatures().associateByTo(LinkedHashMap()) { it.id }
     }
 
+    internal val baseFeatures: Map<String, BaseFeature> get() = featuresById
+
     override fun getAll(languages: List<String?>): Collection<Feature> {
         return getOrLoadLocalizedFeatures(languages).values
     }
@@ -91,5 +93,5 @@ private fun LocalizedFeature.mergedWith(fallback: Feature?): Feature {
 
     if (names == newNames && terms == newTerms) return this
 
-    return copy(names = newNames, terms = newTerms);
+    return copy(names = newNames, terms = newTerms)
 }

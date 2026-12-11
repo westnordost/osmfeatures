@@ -1,5 +1,18 @@
 # Changelog
 
+# 9.0.0
+
+- Support v8 onwards of the [name suggestion index](https://github.com/osmlab/name-suggestion-index)
+  (NSI), which is now distributed in its own format instead of the iD tagging schema format. Place
+  the [`nsi.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/json/nsi.json) and
+  [`trees.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/json/trees.json)
+  into the brand data directory to load it. Optionally, place
+  [`dissolved.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/wikidata/dissolved.json)
+  in order to mark dissolved businesses as not searchable. Also optionally, place
+  [`wikidata.json`](https://cdn.jsdelivr.net/npm/name-suggestion-index@latest/dist/wikidata/wikidata.json)
+  in order to supply brand logo image URLs (`Feature.imageURL`) - it is very large, you may want to
+  strip it down first.
+
 # 8.0.0
 
 Support version [v7.x.x](https://github.com/openstreetmap/id-tagging-schema/releases/tag/v7.0.0) of the iD preset schema.

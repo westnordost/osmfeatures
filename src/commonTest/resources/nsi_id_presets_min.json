@@ -1,0 +1,71 @@
+{
+  "amenity/fast_food": {
+    "name": "Fast Food",
+    "icon": "maki-fast-food",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "fast_food" }
+  },
+  "amenity/fast_food/sandwich": {
+    "name": "Sandwich Fast Food",
+    "icon": "temaki-sandwich",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "fast_food", "cuisine": "sandwich" }
+  },
+  "amenity/fast_food/burger": {
+    "name": "Burger Fast Food",
+    "icon": "maki-fast-food",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "fast_food", "cuisine": "burger" }
+  },
+  "amenity/fast_food/ice_cream": {
+    "name": "Ice Cream Fast Food",
+    "icon": "temaki-ice-cream",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "fast_food", "cuisine": "ice_cream" }
+  },
+  "shop": {
+    "name": "Shop",
+    "geometry": ["point", "area"],
+    "tags": { "shop": "*" },
+    "searchable": false
+  },
+  "shop/supermarket": {
+    "name": "Supermarket",
+    "icon": "maki-grocery",
+    "geometry": ["point", "area"],
+    "tags": { "shop": "supermarket" }
+  },
+  "shop/bakery": {
+    "name": "Bakery",
+    "icon": "maki-bakery",
+    "geometry": ["point", "area"],
+    "tags": { "shop": "bakery" }
+  },
+  "office/government": {
+    "name": "Government Office",
+    "icon": "maki-town-hall",
+    "geometry": ["point", "area"],
+    "tags": { "office": "government" }
+  },
+  "public_transport/platform/bus_point": {
+    "name": "Bus Stop",
+    "geometry": ["point", "line", "area"],
+    "tags": { "highway": "bus_stop" }
+  },
+  "education/school": {
+    "name": "School",
+    "icon": "maki-school",
+    "geometry": ["point", "area"],
+    "tags": { "amenity": "school" }
+  },
+  "type/route/ferry": {
+    "name": "Ferry Route",
+    "geometry": ["relation"],
+    "tags": { "type": "route", "route": "ferry" }
+  },
+  "route/ferry": {
+    "name": "Ferry",
+    "geometry": ["line"],
+    "tags": { "route": "ferry" }
+  }
+}

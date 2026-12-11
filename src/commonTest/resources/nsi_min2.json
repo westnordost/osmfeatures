@@ -1,0 +1,15 @@
+{
+  "nsi": {
+    "brands/shop/bakery": {
+      "properties": { "path": "brands/shop/bakery" },
+      "items": [
+        {
+          "displayName": "Ditsch",
+          "id": "ditsch-777777",
+          "locationSet": { "include": ["de"] },
+          "tags": { "shop": "bakery", "brand": "Ditsch", "brand:wikidata": "Q77777", "name": "Ditsch" }
+        }
+      ]
+    }
+  }
+}

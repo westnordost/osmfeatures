@@ -1,0 +1,19 @@
+{
+  "wikidata": {
+    "Q630866": {
+      "logos": { "facebook": "https://example.com/arbys-facebook.png" }
+    },
+    "Q38076": {
+      "logos": {
+        "facebook": "https://example.com/mcdonalds-facebook.png",
+        "wikidata": "https://example.com/mcdonalds-commons.svg"
+      }
+    },
+    "Q27489": {
+      "logos": { "wikidata": "https://example.com/daf-commons.svg" }
+    },
+    "Q123456": {
+      "label": "Entry without any logos"
+    }
+  }
+}

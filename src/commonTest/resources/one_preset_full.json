@@ -3,7 +3,6 @@
     "tags": { "a": "b", "c": "d" },
     "geometry": ["point", "vertex", "line", "area", "relation"],
     "icon": "abc",
-    "imageURL": "someurl",
     "name": "foo",
     "aliases": ["one", "two"],
     "terms": ["1","2"],

@@ -3,6 +3,7 @@ package de.westnordost.osmfeatures
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 import de.westnordost.osmfeatures.GeometryType.*
 
@@ -766,38 +767,79 @@ class FeatureDictionaryTest {
         assertEquals(1, matches3.count())
         assertEquals("Chinese Restaurant", matches3.first().name)
 
+        // highway/hitchhiking is a country-specific preset (locationSet include only a few
+        // countries), so it is returned for an included country but not for others.
         assertEquals(
-            "amenity/post_box",
+            "highway/hitchhiking",
             dictionary.getByTags(
-                tags = mapOf("amenity" to "post_box"),
+                tags = mapOf("highway" to "hitchhiking"),
+                languages = listOf("en"),
+                country = "DE"
+            ).single().id
+        )
+        assertTrue(
+            dictionary.getByTags(
+                tags = mapOf("highway" to "hitchhiking"),
+                languages = listOf("en"),
+                country = "US"
+            ).none { it.id == "highway/hitchhiking" }
+        )
+        assertEquals(
+            "highway/hitchhiking",
+            dictionary.getByTerm(
+                search = "Signed Hitchhiking",
                 languages = listOf("en"),
                 country = "DE"
             ).single().id
         )
         assertEquals(
-            "amenity/post_box/post_box-US",
-            dictionary.getByTags(
-                tags = mapOf("amenity" to "post_box"),
+            0,
+            dictionary.getByTerm(
+                search = "Signed Hitchhiking",
                 languages = listOf("en"),
                 country = "US"
-            ).single().id
+            ).count()
         )
-        assertEquals(
-            "amenity/post_box",
-            dictionary.getByTerm(
-                search = "Mail Drop Box",
-                languages = listOf("en"),
-                country = "DE"
-            ).single().id
+    }
+
+    @Test
+    fun find_brand_by_alternate_tags() {
+        val brand = feature(
+            id = "shop/supermarket/somebrand-1",
+            tags = mapOf("brand:wikidata" to "Q111", "shop" to "supermarket"),
+            alternateTags = listOf(mapOf("brand:wikidata" to "Q111", "shop" to "convenience")),
+            names = listOf("Some Brand"),
+            isSuggestion = true
         )
-        assertEquals(
-            "amenity/post_box/post_box-US",
-            dictionary.getByTerm(
-                search = "Mail Drop Box",
-                languages = listOf("en"),
-                country = "US"
-            ).single().id
+        val matches = dictionary(brand).getByTags(
+            tags = mapOf("brand:wikidata" to "Q111", "shop" to "convenience"),
+            languages = listOf(null)
         )
+        assertEquals(listOf(brand), matches)
+    }
+
+    @Test
+    fun canonical_match_ranks_before_alternate_match() {
+        // same brand (QID) in two categories; the variety_store entry also matches department_store
+        // via alternateTags. The canonical department_store entry must rank first.
+        val canonical = feature(
+            id = "shop/department_store/muji-1",
+            tags = mapOf("brand:wikidata" to "Q708789", "shop" to "department_store"),
+            names = listOf("Muji (department store)"),
+            isSuggestion = true
+        )
+        val viaAlternate = feature(
+            id = "shop/variety_store/muji-2",
+            tags = mapOf("brand:wikidata" to "Q708789", "shop" to "variety_store"),
+            alternateTags = listOf(mapOf("brand:wikidata" to "Q708789", "shop" to "department_store")),
+            names = listOf("Muji (variety store)"),
+            isSuggestion = true
+        )
+        val matches = dictionary(viaAlternate, canonical).getByTags(
+            tags = mapOf("brand:wikidata" to "Q708789", "shop" to "department_store"),
+            languages = listOf(null)
+        )
+        assertEquals(listOf(canonical, viaAlternate), matches)
     }
 }
 
@@ -809,6 +851,7 @@ private fun dictionary(vararg entries: Feature) = FeatureDictionary(
 private fun feature(
     id: String,
     tags: Map<String, String> = mapOf(),
+    alternateTags: List<Map<String, String>> = listOf(),
     geometries: List<GeometryType> = listOf(POINT),
     names: List<String>,
     terms: List<String> = listOf(),
@@ -824,6 +867,7 @@ private fun feature(
     val f = BaseFeature(
         id = id,
         tags = tags,
+        alternateTags = alternateTags,
         geometry = geometries,
         icon = null,
         imageURL = null,

@@ -1,0 +1,23 @@
+{
+  "nsi": {
+    "brands/amenity/fast_food": {
+      "properties": { "path": "brands/amenity/fast_food" },
+      "items": [
+        {
+          "displayName": "Arby's",
+          "id": "arbys-3c08fb",
+          "locationSet": { "include": ["de", "gb"], "exclude": ["it"] },
+          "tags": { "amenity": "fast_food", "brand": "Arby's", "brand:wikidata": "Q630866", "cuisine": "sandwich", "name": "Arby's", "takeaway": "yes" },
+          "matchNames": ["arbys"],
+          "preserveTags": ["^name"]
+        },
+        {
+          "displayName": "Dissolved Brand",
+          "id": "blurb-111111",
+          "locationSet": { "include": ["001"] },
+          "tags": { "amenity": "fast_food", "brand": "Dissolved Brand", "brand:wikidata": "Q999999", "name": "Dissolved Brand" }
+        }
+      ]
+    }
+  }
+}
