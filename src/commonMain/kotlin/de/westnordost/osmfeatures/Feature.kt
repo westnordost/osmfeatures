@@ -12,6 +12,8 @@ interface Feature {
     val alternateTags: List<Map<String, String>> get() = emptyList()
     /** a list of possible geometry types for this feature */
     val geometry: List<GeometryType>
+    /** Preset IDs expected as vertices of this feature, ordered by relevance. */
+    val expectedVertices: List<String> get() = emptyList()
     /** primary name */
     val name: String get() = names[0]
     /** icon representing the feature */
