@@ -16,6 +16,7 @@ data class LocalizedFeature(
     override val tags: Map<String, String> get() = p.tags
     override val alternateTags: List<Map<String, String>> get() = p.alternateTags
     override val geometry: List<GeometryType> get() = p.geometry
+    override val expectedVertices: List<String> get() = p.expectedVertices
     override val icon: String? get() = p.icon
     override val imageURL: String? get() = p.imageURL
     override val includeCountryCodes: List<String> get() = p.includeCountryCodes

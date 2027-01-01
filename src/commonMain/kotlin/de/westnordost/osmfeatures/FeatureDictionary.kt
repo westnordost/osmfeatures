@@ -205,6 +205,11 @@ class FeatureDictionary internal constructor(
      *  or `null` to include any in the result.
      *  Suggestions are brands, like 7-Eleven, Santander etc.
      *
+     *  @param onWay
+     *  Optional. If set, results are limited to matching features listed in `onWay`'s
+     *  ordered [Feature.expectedVertices], and returned in that order. `geometry` must be be
+     *  [GeometryType.LINE] or [GeometryType.AREA].
+     *
      *  @return
      *  A sequence of dictionary entries that match the search, or an empty sequence list if nothing
      *  is found.
@@ -217,8 +222,15 @@ class FeatureDictionary internal constructor(
         languages: List<String?>? = null,
         country: String? = null,
         geometry: GeometryType? = null,
-        isSuggestion: Boolean? = null
+        isSuggestion: Boolean? = null,
+        onWay: Feature? = null
     ): Sequence<Feature> {
+        require(
+            onWay == null ||
+                geometry == GeometryType.LINE ||
+                geometry != GeometryType.AREA
+        ) { "geometry must be a line or area when onWay is set" }
+
         val canonicalSearch = search.canonicalize()
 
         val languagesOrDefault = languages ?: listOf(defaultLanguage(), null)
@@ -257,7 +269,7 @@ class FeatureDictionary internal constructor(
             (100 * b.matchScore - 100 * a.matchScore).toInt()
         }
 
-        return sequence {
+        val matches = sequence {
             if (isSuggestion == null || !isSuggestion) {
                 // a. matches with presets first
                 yieldAll(
@@ -303,6 +315,13 @@ class FeatureDictionary internal constructor(
         }
         .distinct()
         .filter { it.matches(geometry) && it.matches(country) }
+
+        if (onWay == null) return matches
+
+        val expectedVertexOrder = onWay.expectedVertices.withIndex().associate { (index, id) -> id to index }
+        return matches
+            .filter { it.id in expectedVertexOrder }
+            .sortedBy { expectedVertexOrder.getValue(it.id) }
     }
 
     //endregion

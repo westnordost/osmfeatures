@@ -20,7 +20,8 @@ data class BaseFeature(
     override val preserveTags: List<Regex> = listOf(),
     override val tagKeys: Set<String> = setOf(),
     override val addTagKeys: Set<String> = tagKeys,
-    override val removeTagKeys: Set<String> = addTagKeys
+    override val removeTagKeys: Set<String> = addTagKeys,
+    override val expectedVertices: List<String> = emptyList()
 ): Feature {
     override val canonicalNames: List<String> = names.map { it.canonicalize() }
     override val canonicalTerms: List<String> = terms.map { it.canonicalize() }

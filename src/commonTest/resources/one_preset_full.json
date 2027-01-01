@@ -9,6 +9,9 @@
     "addTags": { "e": "f" },
     "removeTags": { "d": "g" },
     "preserveTags": ["^name"],
+    "related": {
+      "expectedVertices": ["some/vertex", "another/vertex"]
+    },
     "locationSet": {
       "include": ["de","gb"],
       "exclude": ["it"]

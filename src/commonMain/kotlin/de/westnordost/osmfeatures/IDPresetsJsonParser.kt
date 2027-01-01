@@ -45,6 +45,9 @@ internal class IDPresetsJsonParser {
         val geometry = p["geometry"]?.jsonArray?.map {
             GeometryType.valueOf(it.jsonPrimitive.content.uppercase())
         }.orEmpty()
+        val expectedVertices = p["related"]?.jsonObject
+            ?.get("expectedVertices")?.jsonArray?.map { it.jsonPrimitive.content }
+            .orEmpty()
 
         val name = p["name"]?.jsonPrimitive?.contentOrNull ?: ""
         val icon = p["icon"]?.jsonPrimitive?.contentOrNull
@@ -85,6 +88,7 @@ internal class IDPresetsJsonParser {
             tagKeys = keys,
             addTagKeys = addKeys,
             removeTagKeys = removeKeys,
+            expectedVertices = expectedVertices,
         )
     }
 }

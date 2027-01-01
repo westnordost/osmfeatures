@@ -2,6 +2,7 @@ package de.westnordost.osmfeatures
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -405,6 +406,42 @@ class FeatureDictionaryTest {
             dictionary(bakery)
                 .getByTerm("Bäckerei", languages = listOf(null), geometry = POINT).toList()
         )
+    }
+
+    @Test
+    fun find_expected_vertices_by_term_in_declared_order() {
+        val first = feature("amenity/first", names = listOf("Feature"))
+        val second = feature("amenity/second", names = listOf("Feature"))
+        val unrelated = feature("amenity/unrelated", names = listOf("Feature"))
+        val onWay = feature(
+            "highway/path",
+            geometries = listOf(LINE),
+            names = listOf("Path"),
+            expectedVertices = listOf(second.id, first.id)
+        )
+
+        assertEquals(
+            listOf(second, first),
+            dictionary(first, second, unrelated)
+                .getByTerm("Feature", languages = listOf(null), geometry = POINT, onWay = onWay)
+                .toList()
+        )
+    }
+
+    @Test
+    fun find_expected_vertices_rejects_way_or_relation_geometry() {
+        val onWay = feature(
+            "highway/path",
+            geometries = listOf(LINE),
+            names = listOf("Path"),
+            expectedVertices = listOf("amenity/first")
+        )
+
+        for (geometry in listOf(LINE, AREA, RELATION)) {
+            assertFailsWith<IllegalArgumentException> {
+                dictionary().getByTerm("Feature", geometry = geometry, onWay = onWay)
+            }
+        }
     }
 
     @Test
@@ -862,7 +899,8 @@ private fun feature(
     addTags: Map<String, String> = mapOf(),
     isSuggestion: Boolean = false,
     language: String? = null,
-    keys: Set<String> = setOf()
+    keys: Set<String> = setOf(),
+    expectedVertices: List<String> = emptyList()
 ): Feature {
     val f = BaseFeature(
         id = id,
@@ -883,7 +921,8 @@ private fun feature(
         preserveTags = listOf(),
         tagKeys = keys,
         addTagKeys = setOf(),
-        removeTagKeys = setOf()
+        removeTagKeys = setOf(),
+        expectedVertices = expectedVertices
     )
     return if (language != null) LocalizedFeature(f, language, f.names, f.terms) else f
 }
